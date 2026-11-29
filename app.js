@@ -135,7 +135,8 @@
       var on = wanted == null || wanted.indexOf(n) !== -1;
       pin.classList.toggle("is-active", wanted != null && on);
       pin.classList.toggle("is-dim", !on);
-      marker.setZIndexOffset(on ? 400 : 0);
+      var kind = pin.classList.contains("pin-base") ? 260 : pin.classList.contains("pin-home") ? 80 : 0;
+      marker.setZIndexOffset((on ? 400 : 0) + kind);
     });
 
     document.querySelectorAll("article.day").forEach(function (card) {
@@ -173,7 +174,7 @@
     paint();
     var route = window.TRIP.routes.find(function (item) { return item.day === n; });
     if (route) {
-      map.fitBounds(route.line.getBounds(), { padding: [28, 28], maxZoom: 11, animate: !reduce });
+      map.fitBounds(route.line.getBounds(), { padding: [28, 28], maxZoom: 13, animate: !reduce });
     } else {
       var zion = window.TRIP.stops.find(function (stop) { return stop.n === 4; });
       map.setView([zion.lat, zion.lon], 12, { animate: !reduce });
