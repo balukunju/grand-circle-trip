@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Grand Circle road trip, December 21–28, 2026. A San Jose loop through Las Vegas, Valley of Fire, Zion, Monument Valley, Antelope Canyon, Horseshoe Bend, and Grand Canyon South Rim, then home on I-40. 1,978 miles and about 40.5 hours of driving.">
+  <meta name="theme-color" content="#17130f">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no, address=no">
+  <title>Grand Circle Road Trip · Dec 21–28, 2026</title>
+  <link rel="canonical" href="https://balukunju.github.io/grand-circle-trip/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317130f'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23b43c1e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#days">Skip to the itinerary</a>
+  <header class="site-header" id="top">
+    <a class="wordmark" href="#top">Grand Circle</a>
+    <nav class="nav" aria-label="Page">
+      <a href="#map-section">Map</a>
+      <a href="#days">Itinerary</a>
+      <a href="#notes">Good to know</a>
+      <a href="grand-circle-trip.kml" download>KML</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker">San Jose loop</p>
+        <h1>Grand Circle Road Trip · <span class="nowrap">Dec 21–28, 2026</span></h1>
+        <p class="route-summary">Bay Area → Las Vegas → Valley of Fire → Zion → Monument Valley → Antelope Canyon → Horseshoe Bend → Grand Canyon South Rim → home</p>
+        <div class="stats">
+          <p class="stat"><b>1,978</b><span>miles</span></p>
+          <p class="stat"><b>40.5</b><span>driving hours</span></p>
+          <p class="stat"><b>8</b><span>days</span></p>
+        </div>
+        <p class="fine">40 hr 32 min without stops. Outbound is 1,226 miles. The winter route home, on I-40, is 751 miles.</p>
+        <p class="hero-label" id="gmaps-label">Open in Google Maps</p>
+        <div class="actions" role="group" aria-labelledby="gmaps-label">
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=San+Jose,+CA&amp;destination=San+Jose,+CA&amp;waypoints=Las+Vegas,+NV%7CValley+of+Fire+State+Park%7CZion+National+Park%7CMonument+Valley+Navajo+Tribal+Park%7CAntelope+Canyon,+Page,+AZ%7CHorseshoe+Bend,+Arizona%7CGrand+Canyon+Visitor+Center,+AZ" target="_blank" rel="noopener noreferrer">Full loop</a>
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=San+Jose,+CA&amp;destination=Grand+Canyon+Visitor+Center,+AZ&amp;waypoints=Las+Vegas,+NV%7CValley+of+Fire+State+Park%7CZion+National+Park%7CMonument+Valley+Navajo+Tribal+Park%7CAntelope+Canyon,+Page,+AZ%7CHorseshoe+Bend,+Arizona" target="_blank" rel="noopener noreferrer">Outbound</a>
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=Grand+Canyon+Visitor+Center,+AZ&amp;destination=San+Jose,+CA&amp;waypoints=Kingman,+AZ%7CBarstow,+CA" target="_blank" rel="noopener noreferrer">Winter route home</a>
+        </div>
+        <p class="kml-line"><a href="grand-circle-trip.kml" download>Download the KML</a> for Google Earth or My Maps.</p>
+      </div>
+    </section>
+    <div class="hero-rule" aria-hidden="true"></div>
+
+    <div class="planner">
+      <div class="map-col" id="map-section">
+        <div class="map-sticky">
+          <h2 class="section-title">Map</h2>
+          <p id="map-status" class="map-status">Full loop · San Jose to San Jose</p>
+          <p id="map-error" class="map-error" hidden>The map did not load. The itinerary, the Google Maps links, and the KML download still work.</p>
+          <noscript>
+            <p class="noscript">JavaScript is off, so this map cannot be drawn. The Google Maps links and the KML download still work.</p>
+          </noscript>
+          <div class="map-frame">
+            <div id="map" role="region" aria-label="Road map of the Grand Circle loop, with numbered stops and a colored line for each driving day"></div>
+          </div>
+          <div class="map-tools">
+            <div class="legend" role="group" aria-label="Zoom to a day">
+              <button type="button" data-show-day="1" aria-pressed="false"><i class="swatch" style="background:#B43C1E"></i>Dec 21</button>
+              <button type="button" data-show-day="2" aria-pressed="false"><i class="swatch" style="background:#E67814"></i>Dec 22</button>
+              <button type="button" data-show-day="3" aria-pressed="false"><i class="swatch swatch-dot" style="background:#A68456"></i>Dec 23</button>
+              <button type="button" data-show-day="4" aria-pressed="false"><i class="swatch" style="background:#C8A014"></i>Dec 24</button>
+              <button type="button" data-show-day="5" aria-pressed="false"><i class="swatch" style="background:#1E8C50"></i>Dec 25</button>
+              <button type="button" data-show-day="6" aria-pressed="false"><i class="swatch" style="background:#145A82"></i>Dec 26</button>
+              <button type="button" data-show-day="7" aria-pressed="false"><i class="swatch" style="background:#1E50B4"></i>Dec 27</button>
+              <button type="button" data-show-day="8" aria-pressed="false"><i class="swatch" style="background:#78328C"></i>Dec 28</button>
+              <button type="button" id="show-all" aria-pressed="true">Full route</button>
+            </div>
+          </div>
+          <p class="map-note">Each color is one driving day. Dec 23 is a full day in Zion, so it has no line. Teal pins are Kingman, a via stop, and Barstow, the Sunday overnight. Choose a day to zoom.</p>
+        </div>
+      </div>
+
+      <section id="days">
+        <h2 class="section-title">Itinerary</h2>
+        <p class="lede">Eight days, seven drives. Times are without stops. Choose a day to zoom the map.</p>
+        <div class="days">
+          <article class="day" style="--day:#B43C1E" data-show-day="1" data-stops="1,2">
+            <span class="day-stripe" aria-hidden="true"></span>
+            <div class="day-top">
+              <p class="day-date">Monday, Dec 21</p>
+              <p class="day-num">Day 1</p>
+            </div>
+            <h3>San Jose → Las Vegas</h3>
+            <dl class="facts">
+              <div><dt>Drive</dt><dd>525 mi · 9 hr 53 min</dd></div>
+              <div><dt>Overnight</dt><dd>Las Vegas</dd></div>
+            </dl>
+            <p class="day-copy">The longest day, and Pacific Time the whole way. Leave around 7:00 AM and plan a fuel stop in the desert. The Strip and downtown are optional in the evening. Sightseeing starts Tuesday.</p>
+            <div class="day-actions">
+              <button type="button" class="show-btn" data-show-day="1" aria-pressed="false">Show on map</button>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=San+Jose,+CA" target="_blank" rel="noopener noreferrer">San Jose pin</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Las+Vegas,+NV" target="_blank" rel="noopener noreferrer">Las Vegas pin</a>
+            </div>
+          </article>
+
+          <article class="day" style="--day:#E67814" data-show-day="2" data-stops="2,3,4">
+            <span class="day-stripe" aria-hidden="true"></span>
+            <div class="day-top">
+              <p class="day-date">Tuesday, Dec 22</p>
+              <p class="day-num">Day 2</p>
+            </div>
+            <h3>Las Vegas → Valley of Fire → Zion</h3>
+            <dl class="facts">
+              <div><dt>Drive</dt><dd>196 mi · 4 hr 41 min</dd></div>
+              <div><dt>Overnight</dt><dd>Springdale, Utah</dd></div>
+            </dl>
+            <p class="day-copy">Valley of Fire is a mid-morning stop, 57 miles and 1 hr 28 min from Las Vegas: red sandstone, short walks, and the park road. Check that road after any storm. Then 139 miles and 3 hr 13 min to Springdale, at Zion’s south entrance. Nevada is still on Pacific Time. Clocks move forward one hour when you enter Utah.</p>
+            <div class="day-actions">
+              <button type="button" class="show-btn" data-show-day="2" aria-pressed="false">Show on map</button>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Valley+of+Fire+State+Park" target="_blank" rel="noopener noreferrer">Valley of Fire pin</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Zion+National+Park" target="_blank" rel="noopener noreferrer">Zion pin</a>
+            </div>
+          </article>
+
+          <article class="day" style="--day:#A68456" data-show-day="3" data-stops="4">
+            <span class="day-stripe" aria-hidden="true"></span>
+            <div class="day-top">
+              <p class="day-date">Wednesday, Dec 23</p>
+              <p class="day-num">Day 3</p>
+            </div>
+            <h3>Zion Canyon</h3>
+            <dl class="facts">
+              <div><dt>Drive</dt><dd>No intercity drive</dd></div>
+              <div><dt>Overnight</dt><dd>Springdale, Utah</dd></div>
+            </dl>
+            <p class="day-copy">A full day in the canyon. The Scenic Drive, viewpoints near the visitor center, and the Watchman above town. Through December 25 you can drive the Scenic Drive yourself when the road is open and there is parking. Holiday shuttles start December 26, after this trip has moved on. Snow in the main canyon often melts quickly; higher roads and the east side hold ice longer. Traction devices help on icy trails. Check the Utah road report before you head out.</p>
+            <div class="day-actions">
+              <button type="button" class="show-btn" data-show-day="3" aria-pressed="false">Show on map</button>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Zion+National+Park" target="_blank" rel="noopener noreferrer">Zion pin</a>
+            </div>
+          </article>
+
+          <article class="day" style="--day:#C8A014" data-show-day="4" data-stops="4,5">
+            <span class="day-stripe" aria-hidden="true"></span>
+            <div class="day-top">
+              <p class="day-date">Thursday, Dec 24</p>
+              <p class="day-num">Day 4</p>
+            </div>
+            <h3>Zion → Monument Valley</h3>
+            <dl class="facts">
+              <div><dt>Drive</dt><dd>241 mi · 5 hr 24 min</dd></div>
+              <div><dt>Overnight</dt><dd>Monument Valley or Kayenta</dd></div>
+            </dl>
+            <p class="day-copy">Leave Springdale in the morning, east on the Zion–Mount Carmel Highway, then toward Kanab. Christmas Eve is at Monument Valley Navajo Tribal Park: the Mittens and Merrick Butte, on Navajo Nation land. Check the tunnel and the east-side road after any snow. In December, Utah, the Navajo Nation, and Arizona are on Mountain Standard Time, one hour ahead of San Jose and Las Vegas. Book this night early.</p>
+            <div class="day-actions">
+              <button type="button" class="show-btn" data-show-day="4" aria-pressed="false">Show on map</button>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Monument+Valley+Navajo+Tribal+Park" target="_blank" rel="noopener noreferrer">Monument Valley pin</a>
+            </div>
+          </article>
+
+          <article class="day" style="--day:#1E8C50" data-show-day="5" data-stops="5,6,7">
+            <span class="day-stripe" aria-hidden="true"></span>
+            <div class="day-top">
+              <p class="day-date">Friday, Dec 25</p>
+              <p class="day-num">Day 5</p>
+            </div>
+            <h3>Monument Valley → Antelope Canyon → Horseshoe Bend</h3>
+            <dl class="facts">
+              <div><dt>Drive</dt><dd>132 mi · 3 hr 42 min</dd></div>
+              <div><dt>Overnight</dt><dd>Page, Arizona</dd></div>
+            </dl>
+            <p class="day-copy">Christmas Day. Monument Valley to Antelope Canyon is 119 miles and 2 hr 56 min. Upper or Lower Antelope Canyon is a guided Navajo tour only — you cannot walk in on your own. Book ahead; Christmas week sells out, and check-in is earlier than the start time. Horseshoe Bend is 13 miles through Page, about 46 minutes, then a short walk to the rim. Go while you still have light. Daylight is short near the solstice. Some restaurants in Page may be closed.</p>
+            <div class="day-actions">
+              <button type="button" class="show-btn" data-show-day="5" aria-pressed="false">Show on map</button>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Antelope+Canyon,+Page,+AZ" target="_blank" rel="noopener noreferrer">Antelope Canyon pin</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Horseshoe+Bend,+Arizona" target="_blank" rel="noopener noreferrer">Horseshoe Bend pin</a>
+            </div>
+          </article>
+
+          <article class="day" style="--day:#145A82" data-show-day="6" data-stops="7,8">
+            <span class="day-stripe" aria-hidden="true"></span>
+            <div class="day-top">
+              <p class="day-date">Saturday, Dec 26</p>
+              <p class="day-num">Day 6</p>
+            </div>
+            <h3>Horseshoe Bend → Grand Canyon South Rim</h3>
+            <dl class="facts">
+              <div><dt>Drive</dt><dd>132 mi · 2 hr 52 min</dd></div>
+              <div><dt>Overnight</dt><dd>Tusayan or Grand Canyon Village</dd></div>
+            </dl>
+            <p class="day-copy">A shorter drive, then the afternoon on the rim. The South Rim is about 7,000 feet: the visitor center, Mather Point, and other viewpoints. Shuttles and some viewpoints stay open in winter. Snow and ice are common, and shaded walks can stay icy after a clear day.</p>
+            <div class="day-actions">
+              <button type="button" class="show-btn" data-show-day="6" aria-pressed="false">Show on map</button>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Grand+Canyon+Visitor+Center,+AZ" target="_blank" rel="noopener noreferrer">South Rim pin</a>
+            </div>
+          </article>
+
+          <article class="day" style="--day:#1E50B4" data-show-day="7" data-stops="8,9,10">
+            <span class="day-stripe" aria-hidden="true"></span>
+            <div class="day-top">
+              <p class="day-date">Sunday, Dec 27</p>
+              <p class="day-num">Day 7</p>
+            </div>
+            <h3>South Rim → Kingman → Barstow</h3>
+            <dl class="facts">
+              <div><dt>Drive</dt><dd>380 mi · 6 hr 56 min</dd></div>
+              <div><dt>Overnight</dt><dd>Barstow, California</dd></div>
+            </dl>
+            <p class="day-copy">Morning on the rim, then west on I-40. South Rim to Kingman is 174 miles and 3 hr 15 min. Kingman is a fuel and food stop, not the overnight; Historic Route 66 runs through town if you want a short walk. Kingman to Barstow is 206 miles and 3 hr 41 min. Sleep in Barstow so Monday stays about 7 hours. Check AZ511 before you leave the park. This is the lower, more winter-reliable way home.</p>
+            <div class="day-actions">
+              <button type="button" class="show-btn" data-show-day="7" aria-pressed="false">Show on map</button>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Kingman,+AZ" target="_blank" rel="noopener noreferrer">Kingman pin</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Barstow,+CA" target="_blank" rel="noopener noreferrer">Barstow pin</a>
+            </div>
+          </article>
+
+          <article class="day" style="--day:#78328C" data-show-day="8" data-stops="10,1">
+            <span class="day-stripe" aria-hidden="true"></span>
+            <div class="day-top">
+              <p class="day-date">Monday, Dec 28</p>
+              <p class="day-num">Day 8</p>
+            </div>
+            <h3>Barstow → San Jose</h3>
+            <dl class="facts">
+              <div><dt>Drive</dt><dd>371 mi · 7 hr 4 min</dd></div>
+              <div><dt>Arrive</dt><dd>San Jose</dd></div>
+            </dl>
+            <p class="day-copy">CA-58 west to Bakersfield, then I-5 north. Pacific Time again. About 7 hours without stops, so a mid-morning departure means a late-afternoon arrival. Traffic can change the day.</p>
+            <div class="day-actions">
+              <button type="button" class="show-btn" data-show-day="8" aria-pressed="false">Show on map</button>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Barstow,+CA" target="_blank" rel="noopener noreferrer">Barstow pin</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=San+Jose,+CA" target="_blank" rel="noopener noreferrer">San Jose pin</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section class="notes" id="notes">
+      <h2 class="section-title">Good to know</h2>
+      <div class="note-grid">
+        <article class="note">
+          <h3>Antelope Canyon is guided tours only</h3>
+          <p>Upper and Lower Antelope Canyon are on Navajo Nation land. You cannot walk in on your own. Entry is a guided Navajo tour, and Christmas week sells out, so book ahead. Check-in is earlier than the start time. The operator list is published by Navajo Nation Parks and Recreation. Some restaurants in Page may be closed on Christmas Day.</p>
+        </article>
+        <article class="note">
+          <h3>Arizona, Utah, and the Navajo Nation are an hour ahead</h3>
+          <p>In December those places stay on Mountain Standard Time, one hour ahead of California. Nevada, including Las Vegas and Valley of Fire, stays on Pacific Time. Clocks move forward at the Utah line on Tuesday and stay there through Monument Valley, Page, and the South Rim. Barstow and the drive up I-5 are Pacific Time again.</p>
+        </article>
+        <article class="note">
+          <h3>Snow and ice are likely at the South Rim</h3>
+          <p>The South Rim is about 7,000 feet. Snow and ice are common in late December. The park stays open, but storms can close roads, and crews use cinders rather than salt. Shaded walks can stay icy after a clear day. Check AZ511 and the park road line before you drive west on Sunday.</p>
+        </article>
+        <article class="note">
+          <h3>The way home is I-40, not back through Utah</h3>
+          <p>From the South Rim, take I-40 through Kingman and Barstow, then CA-58 west to Bakersfield and I-5 north. It is the lower, more winter-reliable route. Kingman is a rest stop. Sleep in Barstow on Sunday so Monday stays about 7 hours. Stopping only in Kingman would make the last day much longer.</p>
+        </article>
+      </div>
+      <p class="footnote">Drive times are without stops and can change with traffic. Christmas week rooms are worth booking early: Las Vegas on Dec 21, Monument Valley or Kayenta on Christmas Eve, and Page on Christmas Day. In Zion, the Scenic Drive is open to private cars through Dec 25 when the road and parking allow; holiday shuttles start Dec 26. The main canyon often melts quickly, but the Zion–Mount Carmel Highway holds ice longer.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Grand Circle road trip, San Jose loop, December 21–28, 2026. Distances and times are driving estimates without stops, from OSRM. The colored lines are the road geometry in the KML file.</p>
+    <p><a href="grand-circle-trip.kml" download>Download grand-circle-trip.kml</a></p>
+    <p>Map data © OpenStreetMap contributors.</p>
+  </footer>
+
+  <script src="trip-data.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
