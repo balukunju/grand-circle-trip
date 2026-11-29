@@ -334,7 +334,14 @@ h1 {
 
 .pin-home { background: #1d1814; }
 
+.pin-base {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 5px #c8a014;
+}
+
 .pin-via { background: var(--teal); }
+
+.pin-n10,
+.pin-n11 { font-size: 12px; }
 
 .pin.is-active {
   transform: scale(1.08);
